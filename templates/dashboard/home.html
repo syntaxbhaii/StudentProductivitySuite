@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block title %}SPS Central Command Suite Hub Dashboard{% endblock %}
+{% block header_title %}Student Productivity Analytics Command Center{% endblock %}
+
+{% block content %}
+<div class="alert alert-primary shadow-sm border-0 d-flex align-items-center mb-4" role="alert">
+    <i class="bi bi-stars display-6 me-3"></i>
+    <div>
+        <h4 class="alert-heading mb-1 fw-bold">Welcome back, {{ user.username }}!</h4>
+        <p class="mb-0 small opacity-75">Your dynamic metrics, tracking indices, and course resource modules are fully optimized.</p>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm border-0 bg-gradient bg-primary text-white p-3 h-100">
+            <h6>Average Tracking Attendance</h6>
+            <h1 class="display-4 fw-bold my-1">{{ avg_attendance }}%</h1>
+            <a href="{% url 'attendance:list' %}" class="text-white text-decoration-none small opacity-75">View forecasting ledger →</a>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm border-0 bg-gradient bg-success text-white p-3 h-100">
+            <h6>Cumulative CGPA Standing</h6>
+            <h1 class="display-4 fw-bold my-1">{{ current_cgpa }}</h1>
+            <a href="{% url 'grades:dashboard' %}" class="text-white text-decoration-none small opacity-75">View course grade ledger →</a>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm border-0 bg-gradient bg-danger text-white p-3 h-100">
+            <h6>Monthly Financial Outlay</h6>
+            <h1 class="display-4 fw-bold my-1">₹{{ monthly_financial_outlay }}</h1>
+            <a href="{% url 'expenses:ledger' %}" class="text-white text-decoration-none small opacity-75">View balance log entry systems →</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card shadow p-3 h-100">
+            <h5 class="fw-bold text-dark mb-3"><i class="bi bi-bar-chart-line-fill me-2"></i>Subject Attendance Breakdown Index</h5>
+            <canvas id="attendanceChart" height="200"></canvas>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card shadow p-3 h-100">
+            <h5 class="fw-bold text-dark mb-3"><i class="bi bi-pie-chart-fill me-2"></i>Categorical Expense Volatility Allocation</h5>
+            <canvas id="expenseChart" height="200"></canvas>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Initialize standard metrics plots by context arrays mapping
+    const ctxAttendance = document.getElementById('attendanceChart').getContext('2d');
+    new Chart(ctxAttendance, {
+        type: 'bar',
+        data: {
+            labels: JSON.parse('{{ attendance_labels_json|safe }}'),
+            datasets: [{
+                label: 'Attendance %',
+                data: JSON.parse('{{ attendance_values_json|safe }}'),
+                backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: { scales: { y: { beginAtZero: true, max: 100 } } }
+    });
+
+    const ctxExpense = document.getElementById('expenseChart').getContext('2d');
+    new Chart(ctxExpense, {
+        type: 'doughnut',
+        data: {
+            labels: JSON.parse('{{ expense_labels_json|safe }}'),
+            datasets: [{
+                data: JSON.parse('{{ expense_values_json|safe }}'),
+                backgroundColor: [
+                    'rgba(255, 99, 132, 0.7)',
+                    'rgba(75, 192, 192, 0.7)',
+                    'rgba(255, 206, 86, 0.7)',
+                    'rgba(153, 102, 255, 0.7)',
+                    'rgba(255, 159, 64, 0.7)'
+                ]
+            }]
+        }
+    });
+</script>
+{% endblock %}

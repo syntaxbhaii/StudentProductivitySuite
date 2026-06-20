@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %}Financial Suite Balance Ledger{% endblock %}
+{% block header_title %}Student Expense Tracking Center{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-6 mb-2">
+        <div class="card shadow-sm border-0 p-3 bg-dark text-light text-center">
+            <h6>Current Month Outlay</h6>
+            <h2 class="fw-bold text-warning">₹{{ monthly_spent }}</h2>
+        </div>
+    </div>
+    <div class="col-md-6 mb-2">
+        <div class="card shadow-sm border-0 p-3 bg-secondary text-light text-center">
+            <h6>Total Structural Outlay</h6>
+            <h2 class="fw-bold text-white">₹{{ total_spent }}</h2>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8 card shadow p-3">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="text-secondary fw-bold">Transaction Record Ledger</h5>
+            <a href="{% url 'expenses:add' %}" class="btn btn-primary btn-sm"><i class="bi bi-wallet2 me-1"></i> Add Transaction Entry</a>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Date</th>
+                        <th>Title Item</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in expenses %}
+                    <tr>
+                        <td>{{ item.date_incurred|date:"M d, Y" }}</td>
+                        <td><strong>{{ item.title }}</strong></td>
+                        <td><span class="badge bg-light text-dark border">{{ item.get_category_display }}</span></td>
+                        <td class="text-danger fw-bold">₹{{ item.amount }}</td>
+                        <td>
+                            <a href="{% url 'expenses:edit' item.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil-square"></i></a>
+                            <a href="{% url 'expenses:delete' item.pk %}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash-fill"></i></a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center py-4 text-muted">No transactions logged yet. Keep your budget balances organized!</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="col-md-4 px-md-3">
+        <div class="card shadow p-3 bg-light">
+            <h5 class="fw-bold text-dark mb-3">Category Outlays</h5>
+            <ul class="list-group list-group-flush bg-transparent">
+                {% for label, total in category_data.items %}
+                <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent">
+                    <span>{{ label }}</span>
+                    <span class="fw-bold text-dark">₹{{ total }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

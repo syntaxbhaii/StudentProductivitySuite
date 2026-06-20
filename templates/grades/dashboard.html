@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block title %}CGPA Analytics Center{% endblock %}
+{% block header_title %}Academic Grade Performance Index{% endblock %}
+
+{% block content %}
+<div class="row text-center mb-4">
+    <div class="col-md-4 mb-2">
+        <div class="card shadow-sm border-0 p-3 bg-primary text-white">
+            <h5>Cumulative CGPA</h5>
+            <h1 class="display-5 fw-bold">{{ cgpa }}</h1>
+        </div>
+    </div>
+    <div class="col-md-4 mb-2">
+        <div class="card shadow-sm border-0 p-3 bg-success text-white">
+            <h5>University Percentage</h5>
+            <h1 class="display-5 fw-bold">{{ percentage }}%</h1>
+        </div>
+    </div>
+    <div class="col-md-4 mb-2">
+        <div class="card shadow-sm border-0 p-3 bg-dark text-white">
+            <h5>Total Credits Earned</h5>
+            <h1 class="display-5 fw-bold">{{ total_credits }}</h1>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8 card shadow p-3 mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 class="text-secondary fw-bold">Course Ledger</h5>
+            <a href="{% url 'grades:add' %}" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg"></i> Add Course Result</a>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Semester</th>
+                        <th>Course Code</th>
+                        <th>Credits Weight</th>
+                        <th>Grade Converted</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for course in courses %}
+                    <tr>
+                        <td><span class="badge bg-secondary">Semester {{ course.semester }}</span></td>
+                        <td><strong>{{ course.course_code }}</strong></td>
+                        <td>{{ course.credits }} Credits</td>
+                        <td><span class="badge bg-info text-dark font-monospace">{{ course.get_earned_grade_display }}</span></td>
+                        <td>
+                            <a href="{% url 'grades:delete' course.pk %}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash-fill"></i></a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center py-4 text-muted">No academic courses recorded. Add your results to see analytics.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="col-lg-4 px-md-3">
+        <div class="card shadow p-3 bg-light">
+            <h5 class="fw-bold text-dark mb-3">SGPA Breakdown</h5>
+            <ul class="list-group list-group-flush bg-transparent">
+                {% for sem, sgpa_val in sem_breakdown.items %}
+                <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent">
+                    <strong>Semester {{ sem }}</strong>
+                    <span class="badge bg-dark rounded-pill px-3">{{ sgpa_val }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,95 @@
+/* ==========================================================================
+   STUDENT PRODUCTIVITY SUITE - CORE STYLESHEET
+   Features: CSS Variables, Responsive Sidebar Design, Theme Transitions
+   ========================================================================== */
+
+/* 1. Global Custom Theme Tokens and Theme Adjustments */
+:root {
+    --sidebar-width: 260px;
+    --transition-speed: 0.3s;
+    --border-radius-custom: 12px;
+}
+
+/* Base body styles for smooth light/dark switching animation transitions */
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    transition: background-color var(--transition-speed) ease, 
+                color var(--transition-speed) ease;
+}
+
+/* 2. Enhanced Sidebar Architecture overrides */
+.sidebar {
+    width: var(--sidebar-width);
+    min-height: 100vh;
+    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%) !important;
+    box-shadow: 4px 0 10px rgba(0, 0, 0, 0.05);
+    z-index: 1000;
+    transition: all var(--transition-speed) ease;
+}
+
+.sidebar .nav-link {
+    color: #94a3b8 !important;
+    font-weight: 500;
+    transition: all 0.2s ease-in-out;
+    border-radius: var(--border-radius-custom);
+    margin-bottom: 0.25rem;
+}
+
+/* Active and Hover States inspired by Clean Code visual standards */
+.sidebar .nav-link:hover, 
+.sidebar .nav-link.active {
+    color: #ffffff !important;
+    background-color: #334155 !important;
+    transform: translateX(4px);
+}
+
+.sidebar .nav-link i {
+    font-size: 1.1rem;
+    transition: transform 0.2s ease;
+}
+
+.sidebar .nav-link:hover i {
+    transform: scale(1.15);
+}
+
+/* 3. Dashboard UI Cards and Metrics Layout Elements */
+.card {
+    border-radius: var(--border-radius-custom) !important;
+    border: none !important;
+    transition: transform var(--transition-speed) cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                box-shadow var(--transition-speed) ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Custom Gradient Accents for Student Performance Modules */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%) !important;
+}
+.bg-gradient-success {
+    background: linear-gradient(135deg, #10b981 0%, #047857 100%) !important;
+}
+.bg-gradient-danger {
+    background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%) !important;
+}
+
+/* 4. Text Truncation Utility for Document Vault Titles */
+.truncate {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 5. Clean Custom Styling for Form Controls inside Light vs Dark Modes */
+[data-bs-theme="dark"] .card {
+    background-color: #1e293b !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+}
+
+[data-bs-theme="dark"] .table-light {
+    --bs-table-bg: #334155 !important;
+    color: #f8fafc !important;
+}
